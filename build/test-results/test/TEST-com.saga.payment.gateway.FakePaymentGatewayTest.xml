@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.saga.payment.gateway.FakePaymentGatewayTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T11:14:35" hostname="DESKTOP-70IR4RP" time="0.167">
+  <properties/>
+  <testcase name="selectiveFailsForConfiguredCustomerOrAmount()" classname="com.saga.payment.gateway.FakePaymentGatewayTest" time="0.031"/>
+  <testcase name="timeoutReturnsUnknownOutcome()" classname="com.saga.payment.gateway.FakePaymentGatewayTest" time="0.033"/>
+  <testcase name="alwaysSucceedAndIdempotentAcrossRetries()" classname="com.saga.payment.gateway.FakePaymentGatewayTest" time="0.037"/>
+  <testcase name="concurrentRequestsWithSameIdempotencyKeyExecuteOnlyOnce()" classname="com.saga.payment.gateway.FakePaymentGatewayTest" time="0.051"/>
+  <testcase name="alwaysFailReturnsDeclined()" classname="com.saga.payment.gateway.FakePaymentGatewayTest" time="0.006"/>
+  <system-out><![CDATA[16:44:35.886 [Test worker] INFO com.saga.payment.gateway.FakePaymentGateway -- FakePaymentGateway declined orderId=ea9225b2-5679-40fd-8da1-28f679f7d45a amount=50.00 USD reason='Payment declined for customer customer-101' key=order-ea9225b2-5679-40fd-8da1-28f679f7d45a
+16:44:35.895 [Test worker] INFO com.saga.payment.gateway.FakePaymentGateway -- FakePaymentGateway declined orderId=018e38fb-374c-4946-b716-24cbb1896652 amount=10000.00 USD reason='Payment declined: amount 10000.00 >= 10000' key=order-018e38fb-374c-4946-b716-24cbb1896652
+16:44:35.907 [Test worker] INFO com.saga.payment.gateway.FakePaymentGateway -- FakePaymentGateway charged orderId=96ccfa6d-f123-4a4f-beab-900cc5f61fef amount=99.99 USD txnId=TXN-1001 key=order-96ccfa6d-f123-4a4f-beab-900cc5f61fef
+16:44:35.934 [Test worker] WARN com.saga.payment.gateway.FakePaymentGateway -- Payment gateway timed out after 10 ms for orderId=02f201c1-a273-46fb-a271-515707ca092d, idempotencyKey=order-02f201c1-a273-46fb-a271-515707ca092d
+16:44:35.948 [Test worker] INFO com.saga.payment.gateway.FakePaymentGateway -- FakePaymentGateway charged orderId=68d3e966-7df4-4a1e-9435-9c4740558836 amount=49.99 USD txnId=TXN-1001 key=order-68d3e966-7df4-4a1e-9435-9c4740558836
+16:44:36.028 [pool-1-thread-2] INFO com.saga.payment.gateway.FakePaymentGateway -- FakePaymentGateway charged orderId=c25c1c10-f71c-4926-96dd-8ffbcd4ce8b7 amount=75.00 USD txnId=TXN-1001 key=order-c25c1c10-f71c-4926-96dd-8ffbcd4ce8b7
+16:44:36.041 [Test worker] INFO com.saga.payment.gateway.FakePaymentGateway -- FakePaymentGateway declined orderId=4024b622-dc63-4d1f-9063-0fbbe92cc4d9 amount=10.00 USD reason='Payment declined by gateway (ALWAYS_FAIL)' key=order-4024b622-dc63-4d1f-9063-0fbbe92cc4d9
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
